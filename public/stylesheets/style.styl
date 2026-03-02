@@ -1,5 +1,100 @@
-﻿body
-  padding: 50px
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif
-a
-  color: #00B7FF
+body
+  margin 0
+  font-family "Segoe UI", Arial, sans-serif
+  background #f4f3ef
+  color #1f2933
+
+.page
+  max-width 1100px
+  margin 0 auto
+  padding 32px
+
+.hero
+  margin-bottom 24px
+
+h1
+  margin-bottom 8px
+
+.tagline
+  font-size 18px
+  color #52606d
+
+.value-points
+  padding-left 20px
+
+.visualizer
+  display grid
+  gap 20px
+  grid-template-columns 300px 1fr
+  margin 24px 0
+
+.controls
+  background #fff
+  border-radius 10px
+  padding 16px
+  box-shadow 0 2px 10px rgba(0, 0, 0, .08)
+
+.field
+  margin-bottom 14px
+
+label
+  display block
+  font-weight 600
+  margin-bottom 4px
+
+input,
+select
+  width 100%
+
+.stage-wrap
+  background #fff
+  border-radius 10px
+  padding 14px
+  box-shadow 0 2px 10px rgba(0, 0, 0, .08)
+
+.stage
+  position relative
+  height 500px
+  border-radius 8px
+  background-size cover
+  background-position center
+  overflow hidden
+
+.living-room
+  background-image linear-gradient(180deg, #dfe6ed 0%, #e2d8cc 55%, #bba58e 100%)
+
+.bedroom
+  background-image linear-gradient(180deg, #cfd8e4 0%, #efe6de 58%, #b9987f 100%)
+
+.office
+  background-image linear-gradient(180deg, #c7d2d9 0%, #e5ddd0 60%, #968c7f 100%)
+
+.custom-room
+  background-size cover
+  background-position center
+
+.rug
+  position absolute
+  left 50%
+  bottom 40px
+  height 38%
+  border-radius 8px
+  box-shadow 0 16px 24px rgba(0, 0, 0, .25)
+
+.integration
+  background #1f2933
+  color #f0f4f8
+  border-radius 10px
+  padding 16px
+
+pre
+  overflow auto
+  background #102a43
+  padding 10px
+  border-radius 8px
+
+@media (max-width: 900px)
+  .visualizer
+    grid-template-columns 1fr
+  .stage
+    height 360px

@@ -1,5 +1,85 @@
-﻿extends layout
+extends layout
 
 block content
-  h1= title
-  p Welcome to change #{title}
+  .page
+    header.hero
+      h1= title
+      p.tagline= subtitle
+      ul.value-points
+        li Client uploads a room photo or chooses a styled sample room.
+        li Rug overlays update instantly by size and angle.
+        li Built for easy website embed with a lightweight script.
+
+    .visualizer
+      .controls
+        h2 Visualizer Demo
+        .field
+          label(for='roomUpload') Upload room photo
+          input#roomUpload(type='file', accept='image/*')
+        .field
+          label(for='presetRoom') Or choose a preset room
+          select#presetRoom
+            each room in presetRooms
+              option(value=room.className)= room.name
+        .field
+          label(for='rugType') Rug style
+          select#rugType
+            each rug in rugs
+              option(value=rug.color)= rug.name
+        .field
+          label(for='rugSize') Rug size
+          input#rugSize(type='range', min='45', max='95', value='68')
+        .field
+          label(for='rugRotate') Rug angle
+          input#rugRotate(type='range', min='-20', max='20', value='0')
+      .stage-wrap
+        .stage#stage.living-room
+          .rug#rug
+
+    section.integration
+      h2 Integration direction
+      p Add a simple JavaScript snippet to retailer and studio websites to launch this visualizer in-page or in a modal.
+      pre
+        code.
+          <script src="https://cdn.your-rug-saas.com/widget.js"></script>
+          <button data-rug-visualizer>Preview this rug in your room</button>
+
+  script.
+    (function () {
+      var stage = document.getElementById('stage');
+      var rug = document.getElementById('rug');
+      var presetRoom = document.getElementById('presetRoom');
+      var rugType = document.getElementById('rugType');
+      var rugSize = document.getElementById('rugSize');
+      var rugRotate = document.getElementById('rugRotate');
+      var roomUpload = document.getElementById('roomUpload');
+
+      function updateRug() {
+        rug.style.background = rugType.value;
+        rug.style.width = rugSize.value + '%';
+        rug.style.transform = 'translateX(-50%) rotate(' + rugRotate.value + 'deg)';
+      }
+
+      presetRoom.addEventListener('change', function () {
+        stage.className = 'stage ' + presetRoom.value;
+      });
+
+      roomUpload.addEventListener('change', function (event) {
+        var file = event.target.files && event.target.files[0];
+        if (!file) {
+          return;
+        }
+
+        var reader = new FileReader();
+        reader.onload = function (loadEvent) {
+          stage.className = 'stage custom-room';
+          stage.style.backgroundImage = 'url(' + loadEvent.target.result + ')';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      rugType.addEventListener('input', updateRug);
+      rugSize.addEventListener('input', updateRug);
+      rugRotate.addEventListener('input', updateRug);
+      updateRug();
+    }());
